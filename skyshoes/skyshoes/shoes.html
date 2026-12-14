@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKYSHOES | Shoe Collection</title>
+    <link rel="stylesheet" href="shoes.css">
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">👟 SKYSHOES</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="life.html">My Life</a>
+        <a href="character.html">Character</a>
+        <a href="fly.html">Fly</a>
+    </nav>
+</header>
+
+<main>
+    <section class="collection-heading">
+        <p class="eyebrow">YOUR FOOTWEAR JOURNEY</p>
+        <h1>Shoe Collection</h1>
+        <p>Discover extraordinary shoes. Unlock new powers. Reach new heights.</p>
+    </section>
+
+    <section class="progress-panel">
+        <div>
+            <span class="small-label">YOUR LEVEL</span>
+            <h2 id="playerLevel">Level 1</h2>
+        </div>
+
+        <div class="xp-area">
+            <div class="xp-text">
+                <span>Experience Points</span>
+                <span id="xpText">0 / 100 XP</span>
+            </div>
+            <div class="xp-track">
+                <div id="xpBar"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="collection-section">
+        <div class="section-title">
+            <div>
+                <h2>Discover Footwear</h2>
+                <p>Every pair has its own special ability.</p>
+            </div>
+            <span id="shoeCount">1 / 8 Unlocked</span>
+        </div>
+
+        <div class="shoe-grid" id="shoeGrid"></div>
+    </section>
+
+    <section class="selected-panel" id="selectedPanel">
+        <div class="selected-art" id="selectedArt"></div>
+
+        <div class="selected-info">
+            <span class="small-label">SHOE DETAILS</span>
+            <h2 id="selectedName">Basic Sneakers</h2>
+            <p id="selectedDescription"></p>
+
+            <div class="stats">
+                <div>
+                    <span>Speed</span>
+                    <strong id="speedStat"></strong>
+                </div>
+                <div>
+                    <span>Flight</span>
+                    <strong id="flightStat"></strong>
+                </div>
+                <div>
+                    <span>Magic</span>
+                    <strong id="magicStat"></strong>
+                </div>
+            </div>
+
+            <p class="ability" id="selectedAbility"></p>
+
+            <button id="equipButton">Equip Shoes</button>
+            <p id="shoeMessage"></p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    © 2026 SKYSHOES | Your World, Your Adventure
+</footer>
+
+<script src="shoes.js"></script>
+</body>
+</html>
