@@ -1,0 +1,411 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: #090d20;
+    color: white;
+}
+
+header {
+    min-height: 75px;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #111832;
+    border-bottom: 1px solid #30385b;
+}
+
+.logo {
+    color: #a78bfa;
+    font-size: 25px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #d5d9ed;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #b99aff;
+}
+
+main {
+    padding: 0 7%;
+}
+
+.welcome {
+    padding: 65px 0 35px;
+}
+
+.welcome > p:first-child,
+.section-title > p {
+    color: #b69aff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.welcome h1 {
+    font-size: clamp(30px, 5vw, 45px);
+    margin: 13px 0;
+}
+
+.welcome > p:last-child {
+    color: #aeb7d1;
+}
+
+
+/* STATUS */
+
+.apartment-status {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 15px 0 70px;
+}
+
+.apartment-status div {
+    padding: 20px;
+    background: #171f3c;
+    border: 1px solid #343d63;
+    border-radius: 15px;
+}
+
+.apartment-status span {
+    font-size: 26px;
+}
+
+.apartment-status p {
+    color: #aeb7d1;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 10px;
+}
+
+.apartment-status h2 {
+    color: #c6b3ff;
+    font-size: 27px;
+    margin-top: 7px;
+}
+
+
+/* ROOM SECTION */
+
+.room-section {
+    margin-bottom: 75px;
+}
+
+.section-title {
+    margin-bottom: 25px;
+}
+
+.section-title h2 {
+    font-size: 30px;
+    margin-top: 10px;
+}
+
+.room-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.room-button {
+    padding: 13px 19px;
+    background: #171f3c;
+    color: white;
+    border: 1px solid #39436a;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+.room-button:hover,
+.room-button.active {
+    background: #7857c9;
+    border-color: #b49aff;
+}
+
+
+/* ROOM DISPLAY */
+
+.room-display {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    background: #171f3c;
+    border: 1px solid #39436a;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.room-scene {
+    position: relative;
+    min-height: 390px;
+    overflow: hidden;
+    background: linear-gradient(#8b83bc, #c5a8bb);
+    transition: background 0.3s;
+}
+
+/* ROOM WINDOW */
+
+.room-window {
+    position: absolute;
+    top: 35px;
+    left: 10%;
+    width: 145px;
+    height: 115px;
+    border: 9px solid #f1e7e9;
+    border-radius: 8px;
+    background: #d9efff;
+    overflow: hidden;
+}
+
+.window-sky {
+    height: 100%;
+    background: linear-gradient(#83c9ee, #f4d7d0);
+}
+
+.room-lamp {
+    position: absolute;
+    right: 18%;
+    top: 30px;
+    font-size: 45px;
+}
+
+.room-picture {
+    position: absolute;
+    right: 12%;
+    top: 110px;
+    font-size: 50px;
+    background: #f4d9d5;
+    border: 7px solid #f4e8d6;
+    padding: 5px 13px;
+}
+
+.room-sofa {
+    position: absolute;
+    bottom: 85px;
+    left: 25%;
+    font-size: 105px;
+}
+
+.room-table {
+    position: absolute;
+    bottom: 85px;
+    right: 12%;
+    font-size: 55px;
+}
+
+.room-rug {
+    position: absolute;
+    bottom: 18px;
+    left: 15%;
+    width: 70%;
+    height: 65px;
+    border-radius: 50%;
+    background: rgba(95, 54, 123, 0.55);
+}
+
+
+/* OTHER ROOM STYLES */
+
+.bedroom {
+    background: linear-gradient(#655c9c, #b49bc9);
+}
+
+.kitchen {
+    background: linear-gradient(#63899b, #c0d2cb);
+}
+
+.wardrobe {
+    background: linear-gradient(#a47c9d, #e2bdc9);
+}
+
+.room-information {
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.room-information > p:first-child {
+    color: #b69aff;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.room-information h2 {
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+.room-information > p:nth-child(3) {
+    color: #aeb7d1;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.room-actions {
+    display: grid;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.room-actions button {
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    background: linear-gradient(135deg, #8c6bea, #bd78db);
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.room-actions button:hover {
+    filter: brightness(1.2);
+}
+
+
+/* DECORATION */
+
+.decoration-section {
+    margin-bottom: 80px;
+}
+
+.decoration-card {
+    background: #171f3c;
+    border: 1px solid #39436a;
+    padding: 30px;
+    border-radius: 18px;
+}
+
+.decoration-card h3 {
+    margin-bottom: 22px;
+}
+
+.colour-options {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.colour-option {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 3px solid white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.colour-option:hover {
+    transform: scale(1.15);
+}
+
+.purple {
+    background: #9b83c9;
+}
+
+.pink {
+    background: #d88eb8;
+}
+
+.blue {
+    background: #79a9d7;
+}
+
+.green {
+    background: #79b79a;
+}
+
+.beige {
+    background: #d5b99b;
+}
+
+#decorationMessage {
+    margin-top: 22px;
+    color: #aeb7d1;
+    font-size: 14px;
+}
+
+
+/* NOTIFICATION */
+
+.notification {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #27234b;
+    color: white;
+    border: 1px solid #a78bfa;
+    padding: 15px 22px;
+    border-radius: 12px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.3s;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.notification.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+
+    .room-display {
+        grid-template-columns: 1fr;
+    }
+
+    .room-scene {
+        min-height: 330px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .apartment-status {
+        grid-template-columns: 1fr;
+    }
+
+    .room-information {
+        padding: 25px;
+    }
+
+}

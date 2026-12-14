@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SKYSHOES | Your Virtual World</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #090b1c;
+            color: white;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            width: 100%;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #10132b;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #8c8cff;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            align-items: center;
+        }
+
+        nav a {
+            color: #d6d6ed;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #a7a2ff;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 550px;
+            padding: 100px 8%;
+            display: flex;
+            align-items: center;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #090b1c 25%,
+                    rgba(9,11,28,0.85),
+                    rgba(9,11,28,0.3)
+                ),
+                url("images/hero.jpg") center/cover;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 65px;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero h1 span {
+            color: #9c94ff;
+        }
+
+        .hero p {
+            color: #d0d0e6;
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 14px 25px;
+            background: #8178ff;
+            color: white;
+            border-radius: 30px;
+            margin: 5px;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #a59eff;
+            transform: translateY(-3px);
+        }
+
+        .button.secondary {
+            background: transparent;
+            border: 1px solid #918aff;
+        }
+
+        /* GENERAL SECTIONS */
+
+        section {
+            padding: 75px 7%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-heading h2 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: #aaaac8;
+        }
+
+        /* WORLD GALLERY */
+
+        .world-section {
+            background: #090b1c;
+        }
+
+        .world-gallery {
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+            position: relative;
+            aspect-ratio: 3 / 2;
+        }
+
+        .world-gallery img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+            border-radius: 15px;
+        }
+
+        .world-link {
+            position: absolute;
+            width: 31.5%;
+            height: 47%;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        .world-link:hover {
+            background: rgba(160, 130, 255, 0.12);
+            outline: 2px solid #a58aff;
+        }
+
+        /* TOP ROW */
+
+        .ordinary {
+            left: 1.2%;
+            top: 2.2%;
+        }
+
+        .space {
+            left: 34.4%;
+            top: 2.2%;
+        }
+
+        .island {
+            left: 67.4%;
+            top: 2.2%;
+        }
+
+        /* BOTTOM ROW */
+
+        .fantasy {
+            left: 1.2%;
+            top: 51.5%;
+        }
+
+        .chocolate {
+            left: 34.4%;
+            top: 51.5%;
+        }
+
+        .fairy {
+            left: 67.4%;
+            top: 51.5%;
+        }
+
+        /* SHOES SECTION */
+
+        .shoe-section {
+            background: #11142b;
+        }
+
+        .shoe-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .shoe-text {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .shoe-text h2 {
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .shoe-text p {
+            color: #bcbcd6;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .shoe-display {
+            flex: 1;
+            min-width: 260px;
+            text-align: center;
+            font-size: 120px;
+            padding: 35px;
+            background: linear-gradient(
+                135deg,
+                #25204f,
+                #151b3c
+            );
+            border-radius: 25px;
+        }
+
+        /* VIRTUAL LIFE */
+
+        .life-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .life-card {
+            padding: 30px 20px;
+            background: #151832;
+            border: 1px solid #292d55;
+            border-radius: 17px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .life-card:hover {
+            transform: translateY(-6px);
+            border-color: #8c83ff;
+        }
+
+        .life-card .icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .life-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .life-card p {
+            color: #aaaac8;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* CHARACTER SECTION */
+
+        .character-section {
+            text-align: center;
+            background: linear-gradient(
+                135deg,
+                #171638,
+                #10132b
+            );
+        }
+
+        .character-section h2 {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .character-section p {
+            color: #c0bfdc;
+            margin-bottom: 20px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #070918;
+            text-align: center;
+            padding: 30px;
+            color: #8585a8;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 900px) {
+
+            nav {
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+
+            .life-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .life-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 80px 7%;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .section-heading h2 {
+                font-size: 29px;
+            }
+
+            .world-link {
+                border-radius: 8px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header>
+
+        <div class="logo">SKYSHOES</div>
+
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="life.html">MY LIFE</a>
+            <a href="world.html">WORLDS</a>
+            <a href="character.html">CHARACTER</a>
+            <a href="shoes.html">SHOES</a>
+            <a href="fly.html">FLY</a>
+            <a href="mall.html">MALL</a>
+        </nav>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                LIVE YOUR<br>
+                <span>OWN SKY</span>
+            </h1>
+
+            <p>
+                Welcome to SKYSHOES, a virtual world where you can
+                explore beautiful places, collect magical flying shoes,
+                experience everyday life and discover new adventures.
+            </p>
+
+            <a href="world.html" class="button">
+                Explore Worlds
+            </a>
+
+            <a href="character.html" class="button secondary">
+                Create Your Character
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- SHOES SECTION -->
+
+    <section class="shoe-section" id="shoes">
+
+        <div class="shoe-content">
+
+            <div class="shoe-text">
+
+                <h2>Discover Your Flying Shoes</h2>
+
+                <p>
+                    Your shoes are more than just footwear.
+                    They give you the power to fly, move faster,
+                    explore new places and unlock special abilities.
+                </p>
+
+                <p>
+                    Complete challenges, earn XP and level up
+                    to unlock more powerful shoes.
+                </p>
+
+                <a href="shoes.html" class="button">
+                    Explore Shoe Collection
+                </a>
+
+                <a href="fly.html" class="button secondary">
+                    Start Flying
+                </a>
+
+            </div>
+
+            <div class="shoe-display">
+                👟✨
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- VIRTUAL LIFE SECTION -->
+
+    <section id="life">
+
+        <div class="section-heading">
+
+            <h2>Your Virtual Life</h2>
+
+            <p>
+                Explore places and experience everyday activities.
+            </p>
+
+        </div>
+
+        <div class="life-grid">
+
+            <a href="apartment.html" class="life-card">
+
+                <div class="icon">🏠</div>
+
+                <h3>My Apartment</h3>
+
+                <p>
+                    Relax and enjoy your own virtual home.
+                </p>
+
+            </a>
+
+
+            <a href="college.html" class="life-card">
+
+                <div class="icon">🎓</div>
+
+                <h3>College</h3>
+
+                <p>
+                    Attend classes and experience campus life.
+                </p>
+
+            </a>
+
+
+            <a href="mall.html" class="life-card">
+
+                <div class="icon">🛍️</div>
+
+                <h3>Shopping Mall</h3>
+
+                <p>
+                    Explore shops and discover new items.
+                </p>
+
+            </a>
+
+
+            <a href="restaurant.html" class="life-card">
+
+                <div class="icon">🍰</div>
+
+                <h3>Restaurant</h3>
+
+                <p>
+                    Enjoy food and spend time at restaurants.
+                </p>
+
+            </a>
+
+
+            <a href="life.html" class="life-card">
+
+                <div class="icon">🌸</div>
+
+                <h3>Daily Activities</h3>
+
+                <p>
+                    Complete activities and earn experience points.
+                </p>
+
+            </a>
+
+
+            <a href="world.html" class="life-card">
+
+                <div class="icon">🌍</div>
+
+                <h3>Explore</h3>
+
+                <p>
+                    Travel to different worlds and locations.
+                </p>
+
+            </a>
+
+
+            <a href="fly.html" class="life-card">
+
+                <div class="icon">🪽</div>
+
+                <h3>Flying Adventure</h3>
+
+                <p>
+                    Fly through the sky and collect rewards.
+                </p>
+
+            </a>
+
+
+            <a href="shoes.html" class="life-card">
+
+                <div class="icon">👟</div>
+
+                <h3>Shoe Collection</h3>
+
+                <p>
+                    Unlock and collect special flying shoes.
+                </p>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- CHARACTER PAGE LINK -->
+
+    <section class="character-section">
+
+        <h2>Ready to Enter Your World?</h2>
+
+        <p>
+            Create your own character and begin your SKYSHOES adventure.
+        </p>
+
+        <a href="character.html" class="button">
+            Enter Character Page
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 SKYSHOES. Your world, your adventure.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

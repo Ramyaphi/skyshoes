@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKYSHOES | Start Flying</title>
+    <link rel="stylesheet" href="fly.css">
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">👟 SKYSHOES</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="character.html">Character</a>
+        <a href="shoes.html">Shoes</a>
+    </nav>
+</header>
+
+<main>
+    <section class="heading">
+        <p>YOUR SKY ADVENTURE BEGINS</p>
+        <h1>Let's Fly! ☁️</h1>
+        <span>Collect stars and explore the sky.</span>
+    </section>
+
+    <div class="game-info">
+        <div>⭐ Stars: <strong id="score">0</strong></div>
+        <div>✨ XP: <strong id="xp">0</strong></div>
+    </div>
+
+    <div id="game">
+        <div class="sun"></div>
+
+        <div class="cloud cloud1">☁️</div>
+        <div class="cloud cloud2">☁️</div>
+        <div class="cloud cloud3">☁️</div>
+        <div class="cloud cloud4">☁️</div>
+
+        <div id="stars"></div>
+
+        <div id="player">
+            <div class="character">
+                <div class="hair"></div>
+                <div class="head">
+                    <div class="eyes">•　•</div>
+                    <div class="smile">⌣</div>
+                </div>
+                <div class="body"></div>
+                <div class="arm"></div>
+                <div class="leg"></div>
+                <div class="shoe">👟</div>
+            </div>
+        </div>
+
+        <div class="game-message" id="message">
+            <h2>Ready to Fly?</h2>
+            <p>Press START to begin your adventure!</p>
+            <button id="startButton">START FLYING 🚀</button>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button id="up">⬆️</button>
+        <div>
+            <button id="left">⬅️</button>
+            <button id="down">⬇️</button>
+            <button id="right">➡️</button>
+        </div>
+    </div>
+
+    <p class="instruction">
+        Use your keyboard arrow keys or the buttons to fly.
+        Collect the stars!
+    </p>
+
+</main>
+
+<script src="fly.js"></script>
+</body>
+</html>
