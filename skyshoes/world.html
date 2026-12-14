@@ -1,0 +1,403 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Worlds | SKYSHOES</title>
+
+    <link rel="stylesheet" href="world.css">
+
+    <style>
+        .hero {
+            min-height: 480px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 70px 20px;
+            transition: background-image 0.4s ease;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin: 15px 0;
+            text-shadow: 0 3px 12px black;
+        }
+
+        .hero p {
+            max-width: 650px;
+            line-height: 1.8;
+            text-shadow: 0 2px 8px black;
+        }
+
+        .world-icon {
+            font-size: 65px;
+        }
+
+        .world-selection button.active {
+            background: #8178ff;
+            color: white;
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .location-card {
+            background: rgba(20, 22, 48, 0.95);
+            padding: 28px;
+            border-radius: 18px;
+            border: 1px solid #555080;
+        }
+
+        .location-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .location-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .location-card p {
+            line-height: 1.6;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 750px) {
+            .location-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <div class="logo">SKYSHOES</div>
+
+        <a href="index.html" class="back-button">
+            ← Back Home
+        </a>
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="world-icon">🌆</div>
+
+        <h1>Ordinary World</h1>
+
+        <p>
+            Welcome to your everyday world.
+            Explore the city, visit different places
+            and enjoy your virtual life.
+        </p>
+
+    </section>
+
+
+    <!-- WORLD BUTTONS -->
+
+    <section class="world-selection">
+
+        <button data-world="ordinary" onclick="changeWorld('ordinary')">
+            🌆 Ordinary
+        </button>
+
+        <button data-world="space" onclick="changeWorld('space')">
+            🚀 Space
+        </button>
+
+        <button data-world="island" onclick="changeWorld('island')">
+            🏝️ Island
+        </button>
+
+        <button data-world="fantasy" onclick="changeWorld('fantasy')">
+            🏰 Fantasy
+        </button>
+
+        <button data-world="chocolate" onclick="changeWorld('chocolate')">
+            🍫 Chocolate
+        </button>
+
+        <button data-world="fairy" onclick="changeWorld('fairy')">
+            🧚 Fairy
+        </button>
+
+    </section>
+
+
+    <!-- LOCATIONS -->
+
+    <section class="locations">
+
+        <h2>Explore Locations</h2>
+
+        <div class="location-grid" id="locationGrid"></div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        © 2026 SKYSHOES | Your World, Your Adventure
+    </footer>
+
+
+    <script>
+
+        // WORLD INFORMATION AND IMAGES
+
+        const worlds = {
+
+            ordinary: {
+                title: "Ordinary World",
+                icon: "🌆",
+                image: "images/ordinary-world.jpg",
+                description: "Welcome to your everyday world. Explore the city, visit different places and enjoy your virtual life.",
+
+                locations: [
+                    {
+                        name: "My Apartment",
+                        icon: "🏠",
+                        description: "Relax, decorate your space and enjoy your virtual home.",
+                        link: "apartment.html"
+                    },
+                    {
+                        name: "College Campus",
+                        icon: "🎓",
+                        description: "Attend classes and enjoy college life.",
+                        link: "college.html"
+                    },
+                    {
+                        name: "Shopping Mall",
+                        icon: "🛍️",
+                        description: "Explore stores and discover new things.",
+                        link: "mall.html"
+                    },
+                    {
+                        name: "Restaurant",
+                        icon: "🍽️",
+                        description: "Visit restaurants and enjoy delicious food.",
+                        link: "restaurant.html"
+                    },
+                    {
+                        name: "City Park",
+                        icon: "🌳",
+                        description: "Take a walk and enjoy the outdoors.",
+                        link: "life.html"
+                    },
+                    {
+                        name: "Flying Adventure",
+                        icon: "👟",
+                        description: "Put on your SKYSHOES and take flight.",
+                        link: "fly.html"
+                    }
+                ]
+            },
+
+            space: {
+                title: "Space World",
+                icon: "🚀",
+                image: "images/space-world.jpg",
+                description: "Travel beyond the sky. Explore glowing planets, mysterious galaxies and incredible space stations.",
+
+                locations: [
+                    { name: "Galaxy Station", icon: "🛰️", description: "Discover a futuristic station among the stars." },
+                    { name: "Moon City", icon: "🌙", description: "Explore a beautiful city on the moon." },
+                    { name: "Crystal Planet", icon: "💎", description: "Discover a planet filled with glowing crystals." },
+                    { name: "Star Observatory", icon: "🔭", description: "Look at distant galaxies and shining stars." },
+                    { name: "Alien Village", icon: "👽", description: "Visit a mysterious village beyond Earth." },
+                    { name: "Cosmic Sky", icon: "🌌", description: "Fly through a colourful cosmic universe." }
+                ]
+            },
+
+            island: {
+                title: "Island World",
+                icon: "🏝️",
+                image: "images/island-world.jpg",
+                description: "Escape to a tropical paradise filled with beautiful beaches, clear water and peaceful surroundings.",
+
+                locations: [
+                    { name: "Tropical Beach", icon: "🏖️", description: "Relax beside the beautiful blue ocean." },
+                    { name: "Palm Village", icon: "🌴", description: "Explore a peaceful tropical village." },
+                    { name: "Coral Reef", icon: "🐠", description: "Discover colourful underwater life." },
+                    { name: "Waterfall Island", icon: "💦", description: "Visit a beautiful island waterfall." },
+                    { name: "Sunset Point", icon: "🌅", description: "Enjoy a beautiful sunset by the sea." },
+                    { name: "Sky Island", icon: "☁️", description: "Explore an island floating above the clouds." }
+                ]
+            },
+
+            fantasy: {
+                title: "Fantasy World",
+                icon: "🏰",
+                image: "images/fantasy-world.jpg",
+                description: "Enter a magical kingdom filled with castles, enchanted forests and mysterious adventures.",
+
+                locations: [
+                    { name: "Royal Castle", icon: "🏰", description: "Explore a magnificent magical castle." },
+                    { name: "Dragon Valley", icon: "🐉", description: "Discover the home of legendary dragons." },
+                    { name: "Magic Forest", icon: "🌲", description: "Walk through an enchanted forest." },
+                    { name: "Wizard Tower", icon: "🪄", description: "Discover a tower filled with magic." },
+                    { name: "Crystal Lake", icon: "🔮", description: "Visit a mysterious glowing lake." },
+                    { name: "Cloud Kingdom", icon: "☁️", description: "Explore a kingdom above the clouds." }
+                ]
+            },
+
+            chocolate: {
+                title: "Chocolate World",
+                icon: "🍫",
+                image: "images/chocolate-world.jpg",
+                description: "Welcome to a sweet world filled with chocolate rivers, candy houses and delicious surprises.",
+
+                locations: [
+                    { name: "Chocolate Factory", icon: "🍫", description: "Explore a magical chocolate factory." },
+                    { name: "Candy Village", icon: "🍬", description: "Visit houses made of colourful sweets." },
+                    { name: "Cookie Forest", icon: "🍪", description: "Discover a forest full of giant cookies." },
+                    { name: "Ice Cream Land", icon: "🍦", description: "Explore a world of colourful ice cream." },
+                    { name: "Gummy River", icon: "🍭", description: "Discover a river surrounded by candy." },
+                    { name: "Sweet Castle", icon: "🧁", description: "Visit a beautiful castle made of sweets." }
+                ]
+            },
+
+            fairy: {
+                title: "Fairy World",
+                icon: "🧚",
+                image: "images/fairy-world.jpg",
+                description: "Discover an enchanted world of glowing flowers, magical creatures and beautiful fairy gardens.",
+
+                locations: [
+                    { name: "Fairy Village", icon: "🧚", description: "Visit a tiny village hidden in nature." },
+                    { name: "Glowing Garden", icon: "🌸", description: "Explore flowers that glow in the dark." },
+                    { name: "Butterfly Valley", icon: "🦋", description: "Discover a beautiful valley full of butterflies." },
+                    { name: "Moonlit Forest", icon: "🌙", description: "Walk through a mysterious glowing forest." },
+                    { name: "Fairy Lake", icon: "🪷", description: "Visit a peaceful magical lake." },
+                    { name: "Rainbow Kingdom", icon: "🌈", description: "Explore a colourful kingdom in the sky." }
+                ]
+            }
+
+        };
+
+
+        // DISPLAY LOCATION CARDS
+
+        function displayLocations(locations) {
+
+            const grid = document.getElementById("locationGrid");
+
+            grid.innerHTML = "";
+
+            locations.forEach(location => {
+
+                const card = document.createElement("div");
+
+                card.className = "location-card";
+
+                const action = location.link
+                    ? `<a href="${location.link}" class="enter-button">Explore →</a>`
+                    : `<button class="enter-button" onclick="comingSoon('${location.name}')">Explore →</button>`;
+
+                card.innerHTML = `
+                    <div class="location-icon">${location.icon}</div>
+                    <h3>${location.name}</h3>
+                    <p>${location.description}</p>
+                    ${action}
+                `;
+
+                grid.appendChild(card);
+
+            });
+
+        }
+
+
+        // CHANGE WORLD AND BACKGROUND IMAGE
+
+        function changeWorld(worldName) {
+
+            const world = worlds[worldName];
+
+            if (!world) return;
+
+            const hero = document.querySelector(".hero");
+
+            // Set selected world image
+
+            hero.style.backgroundImage =
+                `linear-gradient(rgba(0,0,0,0.30), rgba(0,0,0,0.45)), url("${world.image}")`;
+
+            // Update world information
+
+            document.querySelector(".hero h1").textContent = world.title;
+
+            document.querySelector(".hero p").textContent = world.description;
+
+            document.querySelector(".world-icon").textContent = world.icon;
+
+            // Update active button
+
+            document.querySelectorAll(".world-selection button").forEach(button => {
+
+                button.classList.remove("active");
+
+                if (button.dataset.world === worldName) {
+                    button.classList.add("active");
+                }
+
+            });
+
+            // Update locations
+
+            displayLocations(world.locations);
+
+            // Update URL
+
+            history.replaceState(null, "", "?world=" + worldName);
+
+        }
+
+
+        // COMING SOON MESSAGE
+
+        function comingSoon(locationName) {
+
+            alert(locationName + " is coming soon!");
+
+        }
+
+
+        // LOAD SELECTED WORLD
+
+        const parameters = new URLSearchParams(window.location.search);
+
+        const selectedWorld = parameters.get("world");
+
+        changeWorld(worlds[selectedWorld] ? selectedWorld : "ordinary");
+
+    </script>
+
+</body>
+</html>
+```

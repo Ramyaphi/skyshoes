@@ -1,0 +1,117 @@
+/* =====================================
+   SKYSHOES WORLD CHARACTER PROFILE
+===================================== */
+
+.world-character-preview {
+    position: relative;
+    overflow: hidden;
+}
+
+.world-character-preview::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: rgba(170, 120, 255, 0.12);
+    top: -100px;
+    left: -70px;
+    pointer-events: none;
+}
+
+.world-avatar {
+    position: relative;
+    width: 145px;
+    height: 145px;
+    min-width: 145px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #6e53a9, #243a70);
+    border: 3px solid rgba(205, 179, 255, 0.7);
+    box-shadow:
+        0 0 25px rgba(160, 120, 255, 0.25),
+        inset 0 0 20px rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.world-avatar:hover {
+    transform: scale(1.06);
+}
+
+#worldHair {
+    font-size: 29px;
+    z-index: 2;
+}
+
+#worldFace {
+    font-size: 35px;
+    margin-top: -3px;
+    z-index: 1;
+}
+
+#worldOutfit {
+    font-size: 29px;
+    margin-top: -3px;
+    z-index: 2;
+}
+
+.world-character-info {
+    position: relative;
+    z-index: 2;
+}
+
+.world-character-info h2 {
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+.world-character-info > p:nth-of-type(2) {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+#worldShoeIcon {
+    font-size: 20px;
+}
+
+#worldShoeName {
+    color: #d1baff;
+    font-weight: 600;
+}
+
+.world-character-info a {
+    padding: 10px 17px;
+    border: 1px solid rgba(181, 151, 255, 0.4);
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.world-character-info a:hover {
+    background: rgba(155, 115, 255, 0.15);
+    border-color: #b69aff;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .world-character-preview {
+        padding: 25px 15px;
+    }
+
+    .world-avatar {
+        width: 125px;
+        height: 125px;
+        min-width: 125px;
+    }
+
+    .world-character-info h2 {
+        font-size: 24px;
+    }
+
+}
